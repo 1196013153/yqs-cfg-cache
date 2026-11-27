@@ -59,11 +59,11 @@ dns:
     - https://1.1.1.1/dns-query#🚀 节点选择
     - https://8.8.8.8/dns-query#🚀 节点选择
 proxies:
-- name: 🇺🇸 硅谷-Reality
+- name: 🇰🇷 首尔-Reality
   type: vless
-  server: 149.28.220.24
+  server: 158.247.226.42
   port: 8443
-  uuid: f58ea67f-152b-4f0e-9c9c-d18206472d96
+  uuid: 004b1643-772b-4038-9048-3e701df53327
   network: tcp
   udp: true
   tls: true
@@ -71,33 +71,33 @@ proxies:
   servername: www.microsoft.com
   client-fingerprint: chrome
   reality-opts:
-    public-key: 9d5eayMc5fRtXwbAJFOaAR3cAnnU9dXrc2PPovvdEGI
-    short-id: 9c501fb7a4d8ec8f
-- name: 🇺🇸 硅谷-Hysteria2
+    public-key: r8BV1poPq2FFTs2q0upHYLNg2E6iri4ozVj0XO4skyw
+    short-id: 2d38b73fdefbcbcf
+- name: 🇰🇷 首尔-Hysteria2
   type: hysteria2
-  server: 149.28.220.24
+  server: 158.247.226.42
   port: 8443
-  password: h9nFFaUac2PBoTl4q4fNHJ-B
+  password: eTAG31oyLzWcssX717WvsRZY
   sni: www.bing.com
   alpn:
   - h3
   skip-cert-verify: false
-  fingerprint: 4bb973190795b18a4a2c3b51658818a48ee629970e1de4413add39c0db7c6a4f
+  fingerprint: df5977194fd945e4f9d02395fed2b9b5e83f74f9234e7cf87126c078142ed993
   up: 50 Mbps
   down: 100 Mbps
 proxy-groups:
 - name: 🚀 节点选择
   type: select
   proxies:
-  - 🇺🇸 硅谷-Hysteria2
-  - 🇺🇸 硅谷-Reality
+  - 🇰🇷 首尔-Hysteria2
+  - 🇰🇷 首尔-Reality
   - ♻️ 自动选择
   - DIRECT
 - name: ♻️ 自动选择
   type: url-test
   proxies:
-  - 🇺🇸 硅谷-Hysteria2
-  - 🇺🇸 硅谷-Reality
+  - 🇰🇷 首尔-Hysteria2
+  - 🇰🇷 首尔-Reality
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -105,8 +105,8 @@ proxy-groups:
   type: select
   proxies:
   - 🚀 节点选择
-  - 🇺🇸 硅谷-Hysteria2
-  - 🇺🇸 硅谷-Reality
+  - 🇰🇷 首尔-Hysteria2
+  - 🇰🇷 首尔-Reality
 - name: 🎯 国内直连
   type: select
   proxies:
@@ -118,7 +118,7 @@ proxy-groups:
   - 🚀 节点选择
   - DIRECT
 rules:
-- IP-CIDR,149.28.220.24/32,DIRECT,no-resolve
+- IP-CIDR,158.247.226.42/32,DIRECT,no-resolve
 - GEOSITE,private,DIRECT
 - GEOIP,private,DIRECT,no-resolve
 - GEOSITE,category-ads-all,REJECT
