@@ -1,0 +1,137 @@
+mode: rule
+log-level: warning
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: strict
+geodata-mode: true
+geo-auto-update: true
+geo-update-interval: 72
+geox-url:
+  geoip: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat
+  geosite: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat
+  mmdb: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb
+  asn: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/GeoLite2-ASN.mmdb
+profile:
+  store-selected: true
+  store-fake-ip: true
+sniffer:
+  enable: true
+  sniff:
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+      override-destination: true
+    TLS:
+      ports:
+      - 443
+      - 8443
+    QUIC:
+      ports:
+      - 443
+      - 8443
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - +.msftconnecttest.com
+  - +.msftncsi.com
+  - localhost.ptlogin2.qq.com
+  - time.*.com
+  - ntp.*.com
+  - +.market.xiaomi.com
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  proxy-server-nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  nameserver-policy:
+    geosite:geolocation-!cn:
+    - https://1.1.1.1/dns-query#🚀 节点选择
+    - https://8.8.8.8/dns-query#🚀 节点选择
+proxies:
+- name: 🇺🇸 硅谷-Reality
+  type: vless
+  server: 149.28.220.24
+  port: 8443
+  uuid: f58ea67f-152b-4f0e-9c9c-d18206472d96
+  network: tcp
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.microsoft.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 9d5eayMc5fRtXwbAJFOaAR3cAnnU9dXrc2PPovvdEGI
+    short-id: 9c501fb7a4d8ec8f
+- name: 🇺🇸 硅谷-Hysteria2
+  type: hysteria2
+  server: 149.28.220.24
+  port: 8443
+  password: h9nFFaUac2PBoTl4q4fNHJ-B
+  sni: www.bing.com
+  alpn:
+  - h3
+  skip-cert-verify: false
+  fingerprint: 4bb973190795b18a4a2c3b51658818a48ee629970e1de4413add39c0db7c6a4f
+  up: 50 Mbps
+  down: 100 Mbps
+proxy-groups:
+- name: 🚀 节点选择
+  type: select
+  proxies:
+  - 🇺🇸 硅谷-Hysteria2
+  - 🇺🇸 硅谷-Reality
+  - ♻️ 自动选择
+  - DIRECT
+- name: ♻️ 自动选择
+  type: url-test
+  proxies:
+  - 🇺🇸 硅谷-Hysteria2
+  - 🇺🇸 硅谷-Reality
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 🤖 AI 服务
+  type: select
+  proxies:
+  - 🚀 节点选择
+  - 🇺🇸 硅谷-Hysteria2
+  - 🇺🇸 硅谷-Reality
+- name: 🎯 国内直连
+  type: select
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+- name: 🐟 漏网之鱼
+  type: select
+  proxies:
+  - 🚀 节点选择
+  - DIRECT
+rules:
+- IP-CIDR,149.28.220.24/32,DIRECT,no-resolve
+- GEOSITE,private,DIRECT
+- GEOIP,private,DIRECT,no-resolve
+- GEOSITE,category-ads-all,REJECT
+- GEOSITE,openai,🤖 AI 服务
+- GEOSITE,anthropic,🤖 AI 服务
+- GEOSITE,google-gemini,🤖 AI 服务
+- GEOSITE,github,🚀 节点选择
+- GEOSITE,google,🚀 节点选择
+- GEOSITE,telegram,🚀 节点选择
+- GEOIP,telegram,🚀 节点选择,no-resolve
+- GEOSITE,apple-cn,🎯 国内直连
+- GEOSITE,microsoft@cn,🎯 国内直连
+- GEOSITE,cn,🎯 国内直连
+- GEOSITE,geolocation-!cn,🚀 节点选择
+- GEOIP,CN,🎯 国内直连
+- MATCH,🐟 漏网之鱼
