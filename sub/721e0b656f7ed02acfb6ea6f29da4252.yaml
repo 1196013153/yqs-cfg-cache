@@ -85,18 +85,41 @@ proxies:
   fingerprint: df5977194fd945e4f9d02395fed2b9b5e83f74f9234e7cf87126c078142ed993
   up: 50 Mbps
   down: 100 Mbps
+- name: ☁️ 首尔-CF
+  type: vless
+  server: node.leafwin.dpdns.org
+  port: 443
+  uuid: 004b1643-772b-4038-9048-3e701df53327
+  network: ws
+  tls: true
+  udp: true
+  servername: node.leafwin.dpdns.org
+  client-fingerprint: chrome
+  ws-opts:
+    path: /ws-0225fb24
+    headers:
+      Host: node.leafwin.dpdns.org
 proxy-groups:
 - name: 🚀 节点选择
   type: select
   proxies:
+  - 🕹 故障转移
+  - ☁️ 首尔-CF
   - 🇰🇷 首尔-Hysteria2
   - 🇰🇷 首尔-Reality
-  - ♻️ 自动选择
   - DIRECT
+- name: 🕹 故障转移
+  type: fallback
+  proxies:
+  - 🇰🇷 首尔-Hysteria2
+  - ☁️ 首尔-CF
+  url: https://www.gstatic.com/generate_204
+  interval: 120
 - name: ♻️ 自动选择
   type: url-test
   proxies:
   - 🇰🇷 首尔-Hysteria2
+  - ☁️ 首尔-CF
   - 🇰🇷 首尔-Reality
   url: https://www.gstatic.com/generate_204
   interval: 300
@@ -105,6 +128,7 @@ proxy-groups:
   type: select
   proxies:
   - 🚀 节点选择
+  - ☁️ 首尔-CF
   - 🇰🇷 首尔-Hysteria2
   - 🇰🇷 首尔-Reality
 - name: 🎯 国内直连
