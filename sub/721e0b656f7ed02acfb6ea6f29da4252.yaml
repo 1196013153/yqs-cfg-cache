@@ -3,34 +3,9 @@ log-level: warning
 ipv6: false
 unified-delay: true
 tcp-concurrent: true
-find-process-mode: strict
-geodata-mode: true
-geo-auto-update: true
-geo-update-interval: 72
-geox-url:
-  geoip: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat
-  geosite: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat
-  mmdb: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb
-  asn: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/GeoLite2-ASN.mmdb
 profile:
   store-selected: true
   store-fake-ip: true
-sniffer:
-  enable: true
-  sniff:
-    HTTP:
-      ports:
-      - 80
-      - 8080-8880
-      override-destination: true
-    TLS:
-      ports:
-      - 443
-      - 8443
-    QUIC:
-      ports:
-      - 443
-      - 8443
 dns:
   enable: true
   ipv6: false
@@ -39,52 +14,11 @@ dns:
   fake-ip-filter:
   - '*.lan'
   - '*.local'
-  - +.msftconnecttest.com
-  - +.msftncsi.com
   - localhost.ptlogin2.qq.com
-  - time.*.com
-  - ntp.*.com
-  - +.market.xiaomi.com
-  default-nameserver:
-  - 223.5.5.5
-  - 119.29.29.29
-  nameserver:
-  - https://dns.alidns.com/dns-query
-  - https://doh.pub/dns-query
-  proxy-server-nameserver:
-  - https://dns.alidns.com/dns-query
-  - https://doh.pub/dns-query
-  nameserver-policy:
-    geosite:geolocation-!cn:
-    - https://1.1.1.1/dns-query#🚀 节点选择
-    - https://8.8.8.8/dns-query#🚀 节点选择
+  default-nameserver: [223.5.5.5, 119.29.29.29]
+  nameserver: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+  proxy-server-nameserver: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
 proxies:
-- name: 🇰🇷 首尔-Reality
-  type: vless
-  server: 158.247.226.42
-  port: 8443
-  uuid: 004b1643-772b-4038-9048-3e701df53327
-  network: tcp
-  udp: true
-  tls: true
-  flow: xtls-rprx-vision
-  servername: www.microsoft.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: r8BV1poPq2FFTs2q0upHYLNg2E6iri4ozVj0XO4skyw
-    short-id: 2d38b73fdefbcbcf
-- name: 🇰🇷 首尔-Hysteria2
-  type: hysteria2
-  server: 158.247.226.42
-  port: 8443
-  password: eTAG31oyLzWcssX717WvsRZY
-  sni: www.bing.com
-  alpn:
-  - h3
-  skip-cert-verify: false
-  fingerprint: df5977194fd945e4f9d02395fed2b9b5e83f74f9234e7cf87126c078142ed993
-  up: 50 Mbps
-  down: 100 Mbps
 - name: ☁️ 首尔-CF
   type: vless
   server: node.leafwin.dpdns.org
@@ -102,45 +36,16 @@ proxies:
 proxy-groups:
 - name: 🚀 节点选择
   type: select
-  proxies:
-  - 🕹 故障转移
-  - ☁️ 首尔-CF
-  - 🇰🇷 首尔-Hysteria2
-  - 🇰🇷 首尔-Reality
-  - DIRECT
-- name: 🕹 故障转移
-  type: fallback
-  proxies:
-  - 🇰🇷 首尔-Hysteria2
-  - ☁️ 首尔-CF
-  url: https://www.gstatic.com/generate_204
-  interval: 120
-- name: ♻️ 自动选择
-  type: url-test
-  proxies:
-  - 🇰🇷 首尔-Hysteria2
-  - ☁️ 首尔-CF
-  - 🇰🇷 首尔-Reality
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
+  proxies: [☁️ 首尔-CF, DIRECT]
 - name: 🤖 AI 服务
   type: select
-  proxies:
-  - 🚀 节点选择
-  - ☁️ 首尔-CF
-  - 🇰🇷 首尔-Hysteria2
-  - 🇰🇷 首尔-Reality
+  proxies: [☁️ 首尔-CF, 🚀 节点选择, DIRECT]
 - name: 🎯 国内直连
   type: select
-  proxies:
-  - DIRECT
-  - 🚀 节点选择
+  proxies: [DIRECT, 🚀 节点选择]
 - name: 🐟 漏网之鱼
   type: select
-  proxies:
-  - 🚀 节点选择
-  - DIRECT
+  proxies: [🚀 节点选择, DIRECT]
 rules:
 - IP-CIDR,158.247.226.42/32,DIRECT,no-resolve
 - GEOSITE,private,DIRECT
