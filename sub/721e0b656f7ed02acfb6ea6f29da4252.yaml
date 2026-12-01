@@ -19,6 +19,32 @@ dns:
   nameserver: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
   proxy-server-nameserver: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
 proxies:
+- name: 🇯🇵 东京-Hysteria2
+  type: hysteria2
+  server: 45.77.183.115
+  port: 8443
+  password: 
+  sni: www.bing.com
+  alpn:
+  - h3
+  skip-cert-verify: false
+  fingerprint: 
+  up: 50 Mbps
+  down: 100 Mbps
+- name: 🇯🇵 东京-Reality
+  type: vless
+  server: 45.77.183.115
+  port: 8443
+  uuid: 
+  network: tcp
+  udp: true
+  tls: true
+  flow: xtls-rprx-vision
+  servername: www.microsoft.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: 
+    short-id: 
 - name: ☁️ 首尔-CF
   type: vless
   server: node.leafwin.dpdns.org
@@ -36,10 +62,10 @@ proxies:
 proxy-groups:
 - name: 🚀 节点选择
   type: select
-  proxies: [☁️ 首尔-CF, DIRECT]
+  proxies: [🇯🇵 东京-Hysteria2, 🇯🇵 东京-Reality, ☁️ 首尔-CF, DIRECT]
 - name: 🤖 AI 服务
   type: select
-  proxies: [☁️ 首尔-CF, 🚀 节点选择, DIRECT]
+  proxies: [🇯🇵 东京-Hysteria2, ☁️ 首尔-CF, 🚀 节点选择, DIRECT]
 - name: 🎯 国内直连
   type: select
   proxies: [DIRECT, 🚀 节点选择]
@@ -47,7 +73,7 @@ proxy-groups:
   type: select
   proxies: [🚀 节点选择, DIRECT]
 rules:
-- IP-CIDR,158.247.226.42/32,DIRECT,no-resolve
+- IP-CIDR,45.77.183.115/32,DIRECT,no-resolve
 - GEOSITE,private,DIRECT
 - GEOIP,private,DIRECT,no-resolve
 - GEOSITE,category-ads-all,REJECT
